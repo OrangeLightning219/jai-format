@@ -19,6 +19,27 @@ INSERT_RUN_AFTER_SCOPE_EXPORT :: #string DONE
 #insert #run generate_style_builder();
 DONE
 
+SCOPES :: #string DONE
+test :: (arg: int, caller := #scope_caller) -> int #expand {
+    a := 1;
+    b := 2;
+    c := 3;
+    current :: #scope_current;
+    ident :: #scope_ident(a);
+    args :: #scope_arguments(arg);
+    returns :: #scope_returns(some_proc);
+    consts :: #scope_constants(some_proc);
+    body :: #scope_body(some_proc);
+    parent :: #scope_parent(caller);
+
+    new_scope :: #scope_make(#scope_parent);
+    new_scope1 :: #scope_make(parent);
+
+    #scope_bind(new_scope)(a, b, c);
+    return,macro_constant new_scope;
+}
+DONE
+
 #scope_export
 
 module_parameters_with_body :: () -> Test_Parameters
@@ -49,5 +70,13 @@ insert_run_after_scope_export :: () -> Test_Parameters
     using result: Test_Parameters;
     source_code = INSERT_RUN_AFTER_SCOPE_EXPORT;
     expected_output = INSERT_RUN_AFTER_SCOPE_EXPORT;
+    return result;
+} @Test
+
+scopes :: () -> Test_Parameters
+{
+    using result: Test_Parameters;
+    source_code = SCOPES;
+    expected_output = SCOPES;
     return result;
 } @Test

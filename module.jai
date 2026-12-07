@@ -1041,6 +1041,8 @@ print_return :: ( f: *Jai_Formatter, r: *Return )
 {
     if r.backticked then print( f, "`" );
     print( f, "return" );
+    if r.invoker then print( f, ",invoker" );
+    if r.macro_constant then print( f, ",macro_constant" );
     maybe_print_space( f, r.returns.count > 0 );
     push_alignment( f, f.expression_alignment_mode );
     comma_separated_node_list( f, r.returns );
@@ -1819,6 +1821,15 @@ print_defer :: ( f: *Jai_Formatter, d: *Defer )
 {
     if d.backticked then print( f, "`" );
     print( f, "defer" );
+
+    if d.scope
+    {
+        print( f, ",scope" );
+        open_paren( f );
+        print_node( f, d.scope );
+        close_paren( f );
+    }
+
     if d.expression
     {
         space( f );
@@ -2072,7 +2083,17 @@ print_push_context :: ( f: *Jai_Formatter, c: *Push_Context )
 {
     if c.backticked then print( f, "`" );
     print( f, "push_context" );
-    if c.defer_pop then print( f, ",defer_pop" );
+    if c.defer_pop
+    {
+        print( f, ",defer_pop" );
+        if c.defer_pop_scope
+        {
+            open_paren( f );
+            print_node( f, c.defer_pop_scope );
+            close_paren( f );
+        }
+    }
+
     space( f );
     print_node( f, c.pushed );
     if c.defer_pop
@@ -2162,8 +2183,48 @@ print_directive :: ( f: *Jai_Formatter, d: *$T, no_semicolon := false )
     case Directive_Load;
         print( f, "#load \"%\";", d.file );
 
-    case Directive_Scope;
-        if d.scope_kind ==
+    case Directive_Bind_Scope;
+        print( f, "#scope_bind" );
+        if d.scope
+        {
+            open_paren( f );
+            print_node( f, d.scope );
+            close_paren( f );
+        }
+
+        if d.idents
+        {
+            open_paren( f );
+            comma_separated_node_list( f, d.idents );
+            close_paren( f );
+        }
+        semicolon( f );
+
+    case Directive_Get_Scope;
+        directive_name := "";
+        if #complete d.scope_kind ==
+        {
+        case .CURRENT; directive_name = "#scope_current";
+        case .IDENT; directive_name = "#scope_ident";
+        case .ARGUMENTS; directive_name = "#scope_arguments";
+        case .RETURNS; directive_name = "#scope_returns";
+        case .CONSTANTS; directive_name = "#scope_constants";
+        case .BODY; directive_name = "#scope_body";
+        case .PARENT; directive_name = "#scope_parent";
+        case .CALLER; directive_name = "#scope_caller";
+        case .MAKE; directive_name = "#scope_make";
+        }
+        print( f, directive_name );
+
+        if d.argument
+        {
+            open_paren( f );
+            print_node( f, d.argument );
+            close_paren( f );
+        }
+
+    case Directive_Set_Scope;
+        if #complete d.scope_kind ==
         {
         case .EXPORT; print( f, "#scope_export" );
         case .FILE; print( f, "#scope_file" );
@@ -2428,7 +2489,7 @@ print_directive :: ( f: *Jai_Formatter, d: *$T, no_semicolon := false )
             comma_separated_node_list( f, d.arguments );
             close_paren( f );
 
-            if !d.parent || parent_is( d, .BLOCK ) || parent_is( d, .CASE ) || parent_is( d, .DIRECTIVE_SCOPE )
+            if !d.parent || parent_is( d, .BLOCK ) || parent_is( d, .CASE ) || parent_is( d, .DIRECTIVE_SET_SCOPE )
             {
                 semicolon( f );
             }
@@ -2614,7 +2675,7 @@ standalone_expression :: ( e: *Node ) -> bool
 {
     return parent_is( e, .BLOCK ) ||
            parent_is( e, .CASE ) ||
-           parent_is( e, .DIRECTIVE_SCOPE ) ||
+           parent_is( e, .DIRECTIVE_SET_SCOPE ) ||
            parent_is( e, .IF ) ||
            parent_is( e, .FOR ) ||
            parent_is( e, .WHILE ) ||
