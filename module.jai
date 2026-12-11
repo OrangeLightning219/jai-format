@@ -31,6 +31,7 @@ Formatter_Config :: struct
     array_literal_dot_mode := Array_Literal_Dot_Mode.FORCE;
     multiline_array_literal_end_on_new_line := false;
     multiline_struct_literal_end_on_new_line := false;
+    multiline_procedure_end_on_new_line := false;
     procedure_call_trailing_comma_mode := Procedure_Call_Trailing_Comma_Mode.MULTILINE;
 
     single_statement_brace_mode := Single_Statement_Brace_Mode.DONT_MODIFY;
@@ -995,7 +996,8 @@ print_procedure_call :: ( f: *Jai_Formatter, p: *Procedure_Call, no_semicolon :=
     if multiline
     {
         pop_alignment( f );
-        maybe_print_new_line( f, true, should_indent = true );
+        maybe_print_new_line( f, f.multiline_procedure_end_on_new_line, should_indent = true );
+        maybe_print_space( f, !f.multiline_procedure_end_on_new_line && f.spaces_inside_parens );
         print( f, ")" );
     }
     else

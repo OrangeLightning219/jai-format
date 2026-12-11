@@ -158,6 +158,15 @@ For example:
         };
 ```
 
+- multiline_procedure_end_on_new_line: default = false\
+    Specifies wheter to place the ending paren of a multiline procedure call on a new line.
+```jai
+    true:                                false:
+        call(a,                              call(a,
+             b                                    b);
+        );
+```
+
 - procedure_call_trailing_comma_mode: default = MULTILINE\
     Specifies whether to add a trailing comma in procedure calls.
 
