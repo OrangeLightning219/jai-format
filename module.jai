@@ -852,9 +852,9 @@ print_procedure :: ( f: *Jai_Formatter, p: *Procedure )
         if !with_parens then pop_alignment( f );
     }
 
-    print_directive :: ( directive: string ) #expand
+    print_directive :: ( directive: string, caller := #scope_caller ) #expand
     {
-        print( `f, " #%", directive );
+        print( caller.f, " #%", directive );
     }
 
     if is_set( p, .MACRO ) then print_directive( "expand" );
