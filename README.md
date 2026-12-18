@@ -5,7 +5,7 @@ Simple code formatter for jai.
 To build the formatter simply run `jai ./first.jai - release`. This will create the `jai-format.exe` in the `build` folder.
 
 ## Usage
-To format a file run `jai-format path/to/your/file.jai`. You can format multiple files by passing a space separated list of paths as arguments: `jai-format file1.jai ./path/to/folder file3.jai`. If a folder is passed as an argument all `.jai` files will be formated in that folder.
+To format a file run `jai-format path/to/your/file.jai`. You can format multiple files by passing a space separated list of paths as arguments: `jai-format file1.jai ./path/to/folder file3.jai`. If a folder is passed as an argument all `.jai` files will be formatted in that folder.
 
 There are some CLI parameters you can use to alter the default behaviour:
 - `-config_file`: default = "./.jai-format"\
@@ -24,7 +24,7 @@ There are some CLI parameters you can use to alter the default behaviour:
     If set the formatted output will be printed to standard out.
 
 - `-from_stdin`: default = false\
-    If set the input text to be formatted will be read from stdin instead of command line arguments. Usefull when integrating the formatter with text editors.
+    If set the input text to be formatted will be read from stdin instead of command line arguments. Useful when integrating the formatter with text editors.
 
 - `-verbose`: default = false\
     If set more output information will be printed.
@@ -103,7 +103,7 @@ For example:
     - Everything surrounded with `()`, `[]` or `{}`
     - Expressions after `if`, `while` and `for`
     
-    Alowed values are:
+    Allowed values are:
     - `DISABLED` - no alignment
     - `INDENT_ONLY` - use `indent_width` as alignment
     - `EXACT` - exactly align expressions with their start point
@@ -127,21 +127,21 @@ For example:
     If any of these options are not set then the value of `alignment_mode` will be used.
 
 - struct_literal_dot_mode: default = FORCE\
-    Specifies wheter to always add or remove a dot before a struct literal.
+    Specifies whether to always add or remove a dot before a struct literal.
 ```jai
     FORCE:                               REMOVE:
         a := make_struct(.{1, 2, 3});         a := make_struct({1, 2, 3});
 ```
 
 - array_literal_dot_mode: default = FORCE
-    Specifies wheter to always add or remove a dot before an array literal.
+    Specifies whether to always add or remove a dot before an array literal.
 ```jai
     FORCE:                               REMOVE:
         a: []int = .[1, 2, 3];                a: []int = [1, 2, 3];
 ```
 
 - multiline_array_literal_end_on_new_line: default = false\
-    Specifies wheter to place the ending bracket of a multiline array literal on a new line.
+    Specifies whether to place the ending bracket of a multiline array literal on a new line.
 ```jai
     true:                                false:
         a := int.[1, 2,                      a := int.[1, 2, 
@@ -150,7 +150,7 @@ For example:
 ```
 
 - multiline_struct_literal_end_on_new_line: default = false\
-    Specifies wheter to place the ending bracket of a multiline struct literal on a new line.
+    Specifies whether to place the ending bracket of a multiline struct literal on a new line.
 ```jai
     true:                                false:
         a := Struct.{1, 2,                   a := Struct.{1, 2, 
@@ -159,7 +159,7 @@ For example:
 ```
 
 - multiline_procedure_end_on_new_line: default = false\
-    Specifies wheter to place the ending paren of a multiline procedure call on a new line.
+    Specifies whether to place the ending paren of a multiline procedure call on a new line.
 ```jai
     true:                                false:
         call(a,                              call(a,
@@ -183,9 +183,9 @@ For example:
 ```
 
 - single_statement_brace_mode: default = DONT_MODIFY\
-    Specifies wheter to keep, add or remove braces to single statements in control flow expressions (`if`, `for`, `while`).
+    Specifies whether to keep, add or remove braces to single statements in control flow expressions (`if`, `for`, `while`).
     
-    Alowed values are:
+    Allowed values are:
     - `DONT_MODIFY` - don't modify the braces
     - `FORCE_ADD` - always add braces to single line statements
     - `FORCE_REMOVE` - always remove braces from single line statements
@@ -200,9 +200,9 @@ For example:
 ```
 
 - single_statement_line_mode: default = DONT_MODIFY\
-    Specifies wheter to keep, add or remove new lines to single statements in control flow expressions (`if`, `for`, `while`).
+    Specifies whether to keep, add or remove new lines to single statements in control flow expressions (`if`, `for`, `while`).
     
-    Alowed values are:
+    Allowed values are:
     - `DONT_MODIFY` - don't modify the new lines
     - `NEW_LINE` - always add new line before single line statements
     - `SAME_LINE` - always remove new line before single line statements
@@ -350,9 +350,9 @@ ignore_path  ./specific/file.jai
 
 
 To change the configuration create a `.jai-format` file in the working directory of the formatter and put your options there. 
-Options should be formatted like this: `option_name option_value`. You can use `#` to comment out lines in the config. See the `.jai-format` file in this repo for an exaxmple configuration.
+Options should be formatted like this: `option_name option_value`. You can use `#` to comment out lines in the config. See the `.jai-format` file in this repo for an example configuration.
 
-## Runing the tests
+## Running the tests
 There are some automated tests that check the correctness of the formatted output. To run them just run `jai first.jai - test`.
 
 ## Limitations
